@@ -75,6 +75,26 @@ body {
 	vertical-align: top;
 }
 
+#footer .footer-link {
+	float: left;
+	color: #fff;
+	font-family: Helvetica, Arial, sans-serif;
+	font-size: 0.85em;
+	line-height: 25px;
+}
+
+h3 {
+	font-size: 1.05em;
+	margin-bottom: 7px;
+	margin-top: 25px;
+	font-family: Helvetica, Arial, sans-serif;
+}
+
+code {
+	font-size: 0.9em;
+	word-break: break-all;
+}
+
 #footer span {
 	font-size: 25px;
 	display: inline-block;
