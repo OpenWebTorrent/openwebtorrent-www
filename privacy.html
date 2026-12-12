@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <title>Privacy policy - OpenWebTorrent</title>
+    <meta name="description" content="What the OpenWebTorrent tracker, website and torrent checker collect, what they keep, and who else is involved.">
+    <link rel="icon" type="image/gif" href="/favicon.png">
+    <link rel="stylesheet" href="style.css" type="text/css" media="screen">
+</head>
+<body>
+	<div id="logo">
+		<a href="/"><img src="images/logo_white.png" alt="OpenWebTorrent"></a>
+		<span class="brand-text"><b>Open</b>WebTorrent</span>
+	</div>
+
+	<div id="site">
+		<h1>Privacy policy</h1>
+		<p><em>Last updated: 12 December 2026</em></p>
+
+		<p>
+			This policy covers the OpenWebTorrent tracker (<code>wss://tracker.openwebtorrent.com</code>),
+			this website (<code>openwebtorrent.com</code>) and the torrent checker
+			(<code>checker.openwebtorrent.com</code>). They are run by the maintainers of the
+			open source <a href="https://github.com/OpenWebTorrent">OpenWebTorrent</a> project.
+			All the code is public, so you can check everything below yourself.
+		</p>
+
+		<h2>In short</h2>
+		<ul>
+			<li>There are no accounts, and we don't ask for any personal information.</li>
+			<li>The tracker keeps what it needs to connect peers in memory only, and forgets it within minutes of you leaving. It writes no request logs.</li>
+			<li>Your files never pass through the tracker. Peers send data to each other directly.</li>
+			<li>Torrents are public by design. Other peers in a swarm see your IP address, and anyone who knows a torrent's info hash can join it.</li>
+			<li>The website and the checker use Google Analytics and show ads, and those companies collect data under their own policies (see <a href="#third-parties">below</a>).</li>
+		</ul>
+
+		<h2>The tracker</h2>
+		<p>
+			A WebTorrent tracker introduces peers that want the same torrent to each other.
+			When your client connects, it sends:
+		</p>
+		<ul>
+			<li>the info hash of each torrent it wants (an identifier, not the torrent's name or contents),</li>
+			<li>a random peer ID chosen by your client,</li>
+			<li>whether it is still downloading or already seeding, and transfer counters,</li>
+			<li>WebRTC connection offers and answers, which contain your network addresses (including your IP address), so that other peers can connect to you.</li>
+		</ul>
+
+		<p><b>What it keeps, and for how long.</b>
+			For each connection the tracker keeps, in memory, the info hashes and peer IDs it announced,
+			whether each one is seeding, the time of the last announce, and the <code>Origin</code> and <code>User-Agent</code>
+			headers your client sent (used to debug client compatibility). This is removed when you
+			disconnect, or about 4 minutes after your client stops announcing. Nothing is written to
+			disk, and a restart erases everything.
+		</p>
+
+		<p><b>What it passes on.</b>
+			Your WebRTC offers are forwarded straight to up to 20 other peers in the same swarm, and
+			their answers back to you. The tracker doesn't store them, but the peers who receive them
+			see the network addresses inside them, including your IP address. That is how WebRTC
+			connections work, on every WebTorrent tracker.
+		</p>
+
+		<p><b>What it doesn't keep.</b>
+			The tracker doesn't log requests. Connections reach it through Cloudflare, and the tracker
+			doesn't read the headers that carry your IP address, so it never records your IP address
+			on its own. The server logs only start-up messages and errors.
+		</p>
+
+		<p><b>Statistics.</b>
+			The tracker publishes totals such as the number of torrents, peers and messages per second
+			(<a href="https://tracker.openwebtorrent.com/status">status page</a>). They contain nothing
+			about individual peers. To debug client bugs, it also keeps a summary of up to 20 recent
+			rejected requests per error type, in memory. A summary describes each field (type, length
+			and the first few bytes) and never includes WebRTC data. Only the server itself can read
+			these summaries, and a restart erases them.
+		</p>
+
+		<h3>Can the tracker or its operators download what I share?</h3>
+		<p>
+			The tracker never sees your files and doesn't download anything. But a torrent is public
+			to anyone who knows its info hash: they can join the swarm and download it like any other
+			peer, whether that's us, another user or anyone the torrent link reached. To keep content
+			private, encrypt it before you share it, and only give the key to the people who should
+			read it.
+		</p>
+
+		<h2>The torrent checker</h2>
+		<p>
+			When you check a magnet link, your browser sends it to our server. The server asks the
+			trackers listed in the link how many peers they know of, and shows you the counts. The
+			trackers see our server's address, not yours. When you open a <code>.torrent</code> file,
+			your browser reads it and sends only the matching magnet link.
+		</p>
+		<p>
+			The checker doesn't store or log the magnet links you check. Until 12 December 2026 it
+			logged them, without IP addresses or timestamps. Those logs have been deleted.
+		</p>
+		<p>
+			If you switch between light and dark mode, your choice is saved in your browser's local
+			storage. It never leaves your device.
+		</p>
+
+		<h2>This website</h2>
+		<p>
+			This website is a set of static pages. It has no forms, and it sets no cookies of its own.
+		</p>
+
+		<h2 id="third-parties">Other companies involved</h2>
+		<ul>
+			<li>
+				<b>Cloudflare</b> sits in front of the tracker, the checker and this website. It handles
+				encryption (HTTPS) and receives every request, including your IP address.
+				See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.
+			</li>
+			<li>
+				<b>GitHub Pages</b> hosts this website. GitHub logs visitors' IP addresses for security.
+				See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.
+			</li>
+			<li>
+				<b>Hosting:</b> the tracker and the checker run on a rented server in Germany.
+			</li>
+			<li>
+				<b>Google Analytics</b> runs on this website and the checker. It counts visits, and it
+				uses cookies and collects details such as your device, browser and approximate location.
+				It never sees the magnet links you check. See
+				<a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.
+				You can opt out with an ad or tracker blocker, or with
+				<a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out add-on</a>.
+			</li>
+			<li>
+				<b>Carbon Ads</b> (BuySellAds) shows the sponsor ad on this website. Your browser loads
+				it from their servers. See <a href="https://www.carbonads.net/privacy">Carbon Ads' privacy policy</a>.
+			</li>
+			<li>
+				<b>Affiliate banner</b> on the checker: your browser loads its image and a hidden
+				impression counter from the advertiser's affiliate network.
+			</li>
+		</ul>
+
+		<h2>Your rights and contact</h2>
+		<p>
+			Because we don't link tracker or checker data to people, we usually can't find data about
+			you specifically. If you have a question or a request about your data, report it privately
+			through GitHub at
+			<a href="https://github.com/OpenWebTorrent/openwebtorrent-tracker/security/advisories/new">OpenWebTorrent's private reporting form</a>
+			(it needs a GitHub account). Only the maintainers can see what you send there.
+			For data held by the companies listed above, contact them directly.
+		</p>
+
+		<h2>Changes</h2>
+		<p>
+			We'll update this page when what we collect changes. Every past version is in the
+			<a href="https://github.com/OpenWebTorrent/openwebtorrent-www/commits/master/privacy.html">website's repository</a>.
+		</p>
+	</div>
+
+	<div id="footer">
+		<a href="/privacy" class="footer-link">Privacy</a>
+		<img src="images/logo_white.png" alt="OpenWebTorrent">
+		<span class="brand-text"><b>Open</b>WebTorrent</span>
+	</div>
+
+	<!-- Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-M6S61CSVFZ"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-M6S61CSVFZ');
+	</script>
+</body>
+</html>
