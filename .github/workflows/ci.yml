@@ -1,0 +1,39 @@
+name: CI
+
+# The check of a commit: the site builds, with the Jekyll setup GitHub Pages
+# uses, and the build has a front page.
+#
+# On master this run is what the deploy waits for. No workflow here deploys:
+# the server looks at master every minute, and once a commit's checks have
+# passed it has alxhotel/infra build the site and puts the build live.
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+# A newer push to a pull request replaces the run of the older one. On master a
+# run is never cancelled: a cancelled run reads as a failed check to the deploy.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: The build has a front page and no symlinks
+        run: |
+          [ -f _site/index.html ] || { echo "::error::the build has no index.html"; exit 1; }
+          [ -z "$(find _site -type l -print -quit)" ] || { echo "::error::the build contains symlinks; the server refuses those"; exit 1; }
