@@ -16,7 +16,7 @@
 
 	<div id="site">
 		<h1>Privacy policy</h1>
-		<p><em>Last updated: 12 December 2026</em></p>
+		<p><em>Last updated: 23 December 2026</em></p>
 
 		<p>
 			This policy covers the OpenWebTorrent tracker (<code>wss://tracker.openwebtorrent.com</code>),
@@ -96,6 +96,12 @@
 		<p>
 			The checker doesn't store or log the magnet links you check. Until 12 December 2026 it
 			logged them, without IP addresses or timestamps. Those logs have been deleted.
+		</p>
+		<p>
+			So that one visitor can't use up the checker for everyone, our server counts how many
+			checks each IP address runs. It keeps those counts in memory for a few minutes and never
+			writes them to disk. Its log has the time of each request, without your IP address or the
+			magnet link.
 		</p>
 		<p>
 			If you switch between light and dark mode, your choice is saved in your browser's local
